@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>متجر الآيس كريم</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Tajawal', 'Cairo', Arial, sans-serif;
+      background: linear-gradient(180deg, #FFE5E5 0%, #FFF5E6 100%);
+      min-height: 100%;
+    }
+
+    html {
+      height: 100%;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    /* Navigation */
+    nav {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 20px 40px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transform-style: preserve-3d;
+      transform: perspective(1000px) rotateX(2deg);
+      animation: navFloat 4s ease-in-out infinite;
+    }
+
+    @keyframes navFloat {
+      0%, 100% { transform: perspective(1000px) rotateX(2deg) translateZ(0px); }
+      50% { transform: perspective(1000px) rotateX(2deg) translateZ(10px); }
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      background: linear-gradient(135deg, #FF6B9D 0%, #C44569 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 600;
+      transition: color 0.3s ease;
+      font-size: 16px;
+    }
+
+    .nav-links a:hover {
+      color: #FF6B9D;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 0;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100%;
+    }
+
+    .hero h1 {
+      font-size: 56px;
+      margin: 0 0 20px 0;
+      color: #C44569;
+      text-shadow: 
+        2px 2px 0px rgba(255, 107, 157, 0.8),
+        4px 4px 0px rgba(196, 69, 105, 0.6),
+        6px 6px 0px rgba(139, 69, 19, 0.4),
+        8px 8px 20px rgba(0, 0, 0, 0.3);
+      transform: perspective(500px) rotateY(-5deg);
+      animation: titlePulse 3s ease-in-out infinite;
+    }
+
+    @keyframes titlePulse {
+      0%, 100% { transform: perspective(500px) rotateY(-5deg) scale(1); }
+      50% { transform: perspective(500px) rotateY(-5deg) scale(1.05); }
+    }
+
+    .hero p {
+      font-size: 24px;
+      color: #666;
+      margin: 0 0 40px 0;
+    }
+
+    /* Robot Container */
+    .ice-cream-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+      perspective: 1000px;
+    }
+
+    .ice-cream {
+      position: relative;
+      animation: robotFloat 3s ease-in-out infinite;
+      transform-style: preserve-3d;
+      transform: scale(2);
+    }
+
+    @keyframes robotFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    /* Robot Head */
+    .robot-head {
+      width: 120px;
+      height: 100px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 20px;
+      position: relative;
+      margin: 0 auto 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      transform: translateZ(20px);
+    }
+
+    .robot-antenna {
+      width: 4px;
+      height: 30px;
+      background: #764ba2;
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .robot-antenna::after {
+      content: '';
+      width: 12px;
+      height: 12px;
+      background: #FF6B9D;
+      border-radius: 50%;
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: antennaBlink 1s ease-in-out infinite;
+    }
+
+    @keyframes antennaBlink {
+      0%, 100% { box-shadow: 0 0 10px #FF6B9D; }
+      50% { box-shadow: 0 0 20px #FF6B9D, 0 0 30px #FF6B9D; }
+    }
+
+    .robot-eye {
+      width: 25px;
+      height: 25px;
+      background: #fff;
+      border-radius: 50%;
+      position: absolute;
+      top: 30px;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .robot-eye.left {
+      left: 20px;
+    }
+
+    .robot-eye.right {
+      right: 20px;
+    }
+
+    .robot-eye::after {
+      content: '';
+      width: 12px;
+      height: 12px;
+      background: #333;
+      border-radius: 50%;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: eyeMove 3s ease-in-out infinite;
+    }
+
+    @keyframes eyeMove {
+      0%, 100% { transform: translate(-50%, -50%); }
+      25% { transform: translate(-30%, -50%); }
+      75% { transform: translate(-70%, -50%); }
+    }
+
+    .robot-mouth {
+      width: 60px;
+      height: 8px;
+      background: #333;
+      border-radius: 0 0 30px 30px;
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* Robot Body */
+    .robot-body {
+      width: 140px;
+      height: 120px;
+      background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+      border-radius: 15px;
+      position: relative;
+      margin: 0 auto;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .robot-panel {
+      width: 80px;
+      height: 60px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .robot-button {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      position: absolute;
+      animation: buttonBlink 2s ease-in-out infinite;
+    }
+
+    .robot-button:nth-child(1) {
+      background: #FF6B9D;
+      top: 15px;
+      left: 15px;
+    }
+
+    .robot-button:nth-child(2) {
+      background: #FFD700;
+      top: 15px;
+      right: 15px;
+      animation-delay: 0.5s;
+    }
+
+    .robot-button:nth-child(3) {
+      background: #00FF00;
+      bottom: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation-delay: 1s;
+    }
+
+    @keyframes buttonBlink {
+      0%, 100% { opacity: 1; box-shadow: 0 0 5px currentColor; }
+      50% { opacity: 0.5; box-shadow: 0 0 15px currentColor; }
+    }
+
+    /* Robot Arms */
+    .robot-arm {
+      width: 20px;
+      height: 80px;
+      background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+      border-radius: 10px;
+      position: absolute;
+      top: 20px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .robot-arm.left {
+      left: -25px;
+      animation: armWaveLeft 2s ease-in-out infinite;
+      transform-origin: top center;
+    }
+
+    .robot-arm.right {
+      right: -25px;
+      animation: armGreeting 1.5s ease-in-out infinite;
+      transform-origin: top center;
+    }
+
+    @keyframes armWaveLeft {
+      0%, 100% { transform: rotate(-20deg); }
+      50% { transform: rotate(20deg); }
+    }
+
+    @keyframes armGreeting {
+      0% { transform: rotate(20deg); }
+      15% { transform: rotate(-45deg); }
+      30% { transform: rotate(-30deg); }
+      45% { transform: rotate(-45deg); }
+      60% { transform: rotate(-30deg); }
+      75% { transform: rotate(-45deg); }
+      90% { transform: rotate(-30deg); }
+      100% { transform: rotate(20deg); }
+    }
+
+    .robot-hand {
+      width: 25px;
+      height: 25px;
+      background: #764ba2;
+      border-radius: 50%;
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Robot Legs */
+    .robot-legs {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 10px;
+    }
+
+    .robot-leg {
+      width: 25px;
+      height: 60px;
+      background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+      border-radius: 10px;
+      position: relative;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .robot-foot {
+      width: 35px;
+      height: 15px;
+      background: #764ba2;
+      border-radius: 10px;
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Menu Section */
+    .menu-section {
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    .menu-section h2 {
+      text-align: center;
+      font-size: 42px;
+      color: #C44569;
+      margin-bottom: 50px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .menu-card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.1),
+        0 20px 60px rgba(255, 107, 157, 0.2);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transform: perspective(1000px) rotateY(0deg) rotateX(0deg);
+    }
+
+    .menu-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255, 107, 157, 0.1), transparent);
+      transform: rotate(45deg);
+      transition: all 0.5s ease;
+    }
+
+    .menu-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(255, 107, 157, 0.1) 0%, rgba(196, 69, 105, 0.1) 100%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      border-radius: 20px;
+    }
+
+    .menu-card:hover {
+      transform: perspective(1000px) rotateY(10deg) rotateX(-5deg) translateZ(30px) translateY(-20px);
+      box-shadow: 
+        0 30px 60px rgba(0, 0, 0, 0.3),
+        0 40px 100px rgba(255, 107, 157, 0.4),
+        inset 0 0 20px rgba(255, 107, 157, 0.1);
+    }
+
+    .menu-card:hover::before {
+      left: 100%;
+    }
+
+    .menu-card:hover::after {
+      opacity: 1;
+    }
+
+    .menu-icon {
+      font-size: 64px;
+      margin-bottom: 20px;
+      transform: translateZ(50px);
+      transition: transform 0.4s ease;
+      display: inline-block;
+      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.2));
+    }
+
+    .menu-card:hover .menu-icon {
+      transform: translateZ(80px) rotateY(360deg) scale(1.2);
+    }
+
+    .menu-card h3 {
+      font-size: 24px;
+      color: #333;
+      margin: 0 0 10px 0;
+    }
+
+    .menu-card p {
+      color: #666;
+      font-size: 16px;
+      margin: 0;
+    }
+
+    .price {
+      font-size: 28px;
+      font-weight: bold;
+      color: #FF6B9D;
+      margin-top: 15px;
+    }
+
+    .order-btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 30px;
+      background: linear-gradient(135deg, #FF6B9D 0%, #C44569 100%);
+      color: white;
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: 600;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      transform: translateZ(20px);
+      box-shadow: 
+        0 5px 15px rgba(255, 107, 157, 0.3),
+        0 10px 30px rgba(196, 69, 105, 0.2);
+      position: relative;
+    }
+
+    .order-btn:hover {
+      transform: translateZ(40px) scale(1.1);
+      box-shadow: 
+        0 10px 30px rgba(255, 107, 157, 0.5),
+        0 20px 50px rgba(196, 69, 105, 0.4),
+        inset 0 0 20px rgba(255, 255, 255, 0.2);
+    }
+
+    .order-btn:active {
+      transform: translateZ(10px) scale(1.05);
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .nav-links {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+      }
+
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      .hero p {
+        font-size: 18px;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    #home
+    {
+      margin-top: 100px;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <main>
+   <section class="hero" id="home">
+    <div class="ice-cream-container">
+     <div class="ice-cream">
+      <div class="robot-head">
+       <div class="robot-antenna"></div>
+       <div class="robot-eye left"></div>
+       <div class="robot-eye right"></div>
+       <div class="robot-mouth"></div>
+      </div>
+      <div class="robot-body">
+       <div class="robot-arm left">
+        <div class="robot-hand"></div>
+       </div>
+       <div class="robot-arm right">
+        <div class="robot-hand"></div>
+       </div>
+       <div class="robot-panel">
+        <div class="robot-button"></div>
+        <div class="robot-button"></div>
+        <div class="robot-button"></div>
+       </div>
+      </div>
+      <div class="robot-legs">
+       <div class="robot-leg">
+        <div class="robot-foot"></div>
+       </div>
+       <div class="robot-leg">
+        <div class="robot-foot"></div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+  </main>
+  
